@@ -1,0 +1,41 @@
+<h2>Dashboard</h2>
+
+<button onclick="getProfile()">Profile</button>
+<button onclick="getAdmin()">Admin</button>
+<button onclick="getManager()">Manager</button>
+
+<p id="result"></p>
+
+<script>
+const token = localStorage.getItem("token");
+
+async function getProfile() {
+  const res = await fetch('/api/profile', {
+    headers: {
+      Authorization: 'Bearer ' + token
+    }
+  });
+
+  document.getElementById("result").innerText = await res.text();
+}
+
+async function getAdmin() {
+  const res = await fetch('/api/admin', {
+    headers: {
+      Authorization: 'Bearer ' + token
+    }
+  });
+
+  document.getElementById("result").innerText = await res.text();
+}
+
+async function getManager() {
+  const res = await fetch('/api/manager', {
+    headers: {
+      Authorization: 'Bearer ' + token
+    }
+  });
+
+  document.getElementById("result").innerText = await res.text();
+}
+</script>
